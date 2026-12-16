@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>2027年1月 · 大湾区4条双人轻度假攻略</title>
-  <meta name="description" content="上海出发5天4晚夫妻轻度假｜珠澳海景、深圳山海、广顺寻味、深港维港4条路线，含手绘动线图、逐日轻松行程、老字号必吃榜与双人预算明细。" />
-  <meta property="og:title" content="2027年1月 · 大湾区4条双人轻度假图文攻略" />
-  <meta property="og:description" content="珠澳 / 深圳山海 / 广顺寻味 / 深港维港｜住宿品质优先、拒绝特种兵，一链接看全4套3:4竖版图文卡片。" />
+  <title>2027年1月轻度假合集 · 大湾区4路线 + 江浙皖私汤6选</title>
+  <meta name="description" content="上海出发2027年1月夫妻轻度假双专题合集｜大湾区5天4晚4条路线（含本地烟火美食）+ 江浙皖自驾5h内6家房间私汤酒店对比（含宠物友好与周中双人预算实时计算）。" />
+  <meta property="og:title" content="2027年1月轻度假合集 · 大湾区4路线 + 江浙皖私汤6选" />
+  <meta property="og:description" content="一链看全｜上海直飞大湾区4条5天4晚路线 + 上海自驾5h江浙皖6家房间私汤酒店（含宠物友好、2天1晚/3天2晚预算联动）。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xuzhirong579-source.github.io/gba-2027-guide/" />
   <meta property="og:image" content="https://xuzhirong579-source.github.io/gba-2027-guide/images/r1-cover.webp" />
   <meta name="theme-color" content="#F6F5F2" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E6BA8'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='white'%3E%E6%B9%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F4A3D'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='white'%3E%E5%BA%A6%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body data-route="r1" data-view="stack">
+<body data-section="gba" data-route="r1" data-view="stack">
   <!-- 顶部精简导航壳层 -->
   <header class="top-shell">
     <div class="top-bar">
       <div class="brand-title">
-        <h1>大湾区冬季轻度假</h1>
-        <span class="brand-sub">2027.01 · 上海出发 · 5天4晚双人</span>
+        <h1 id="mainHeading">2027冬季轻度假合集</h1>
+        <span class="brand-sub" id="mainSub">上海出发 · 夫妻轻度假 · 一链看全两大专题</span>
       </div>
       <div class="top-actions">
-        <button type="button" class="pill-btn" id="btnCompare" aria-label="横向对比4条路线">
+        <button type="button" class="pill-btn" id="btnCompare" aria-label="横向对比">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
           <span>对比</span>
         </button>
@@ -34,16 +34,42 @@
       </div>
     </div>
 
-    <!-- 4条路线切换胶囊栏 -->
-    <nav class="route-tabs" id="routeTabs" role="tablist" aria-label="选择度假路线"></nav>
+    <!-- 两大专题总切换器 -->
+    <div class="section-switch" role="tablist" aria-label="切换度假专题">
+      <button type="button" class="sec-btn" role="tab" data-section-id="gba" aria-selected="true">
+        <span class="sec-ico">✈️</span>
+        <span class="sec-txt">大湾区路线</span>
+        <span class="sec-meta">4条</span>
+      </button>
+      <button type="button" class="sec-btn" role="tab" data-section-id="hotspring" aria-selected="false">
+        <span class="sec-ico">♨️</span>
+        <span class="sec-txt">江浙皖私汤</span>
+        <span class="sec-meta">6酒店</span>
+      </button>
+    </div>
+
+    <!-- 专题A控制栏：大湾区4路线切换胶囊 -->
+    <nav class="route-tabs" id="routeTabs" role="tablist" aria-label="选择大湾区路线"></nav>
+
+    <!-- 专题B控制栏：江浙皖私汤天数开关 + 筛选胶囊 -->
+    <div class="hs-controls" id="hsControls" hidden>
+      <div class="hs-stay-row">
+        <div class="stay-switch" role="group" aria-label="选择行程天数">
+          <button type="button" class="stay-btn active" data-stay="2d1n">2天1晚</button>
+          <button type="button" class="stay-btn" data-stay="3d2n">3天2晚</button>
+        </div>
+        <span class="stay-hint">1月周中 · 预算实时联动</span>
+      </div>
+      <div class="hs-filter-bar" id="hsFilterBar" role="tablist" aria-label="筛选私汤酒店"></div>
+    </div>
   </header>
 
   <!-- 主展示舞台 -->
   <main class="stage-main">
     <!-- 卡片页码速跳条（滑卡模式下显示） -->
-    <div class="card-nav-strip" id="cardNavStrip" aria-label="当前路线卡片目录"></div>
+    <div class="card-nav-strip" id="cardNavStrip" aria-label="当前卡片目录"></div>
 
-    <!-- 桌面端左右翻页箭头 -->
+    <!-- 卡片轮播/长图区 -->
     <div class="carousel-wrapper">
       <button type="button" class="desk-arrow prev" id="btnPrevCard" aria-label="上一张卡片">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -56,22 +82,23 @@
       </button>
     </div>
 
-    <!-- 进度指示器与操作提示 -->
+    <!-- 进度指示器与操作提示（滑卡模式显示） -->
     <div class="pager-bar" id="pagerBar">
       <div class="pager-dots" id="pagerDots"></div>
-      <div class="pager-hint" id="pagerHint">左右滑动翻卡 · 点击门牌可复制地址</div>
+      <div class="pager-hint" id="pagerHint">左右滑动翻卡 · 点击地址可一键复制</div>
     </div>
+
+    <!-- 专题B专属：快速选型决策矩阵 + 6家横向对比总表 -->
+    <section class="hs-matrix-section" id="hsMatrixSection" hidden></section>
 
     <!-- 底部全局出行贴士条 -->
     <footer class="global-footer">
-      <div class="footer-note">
-        <strong>1月大湾区行前底账</strong>：日间 14–20℃ 晴朗舒适，海边早晚风大备防风外套或轻薄羽绒；涉及港澳路线务必提前办好有效港澳通行证与签注（珠澳线单次签注离澳作废，切勿中途折返）。
-      </div>
-      <div class="footer-meta">所有酒店门牌、交通耗时与双人非春节预算均按 2027年1月轻度假标准配平</div>
+      <div class="footer-note" id="footerNote"></div>
+      <div class="footer-meta" id="footerMeta"></div>
     </footer>
   </main>
 
-  <!-- 4条路线横向对比抽屉 -->
+  <!-- 大湾区4条路线横向对比抽屉 -->
   <div class="modal-backdrop" id="compareModal" hidden>
     <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
       <div class="sheet-head">
@@ -99,6 +126,8 @@
 
   <script src="./maps.js"></script>
   <script src="./data.js"></script>
+  <script src="./hotspring-data.js"></script>
+  <script src="./hotspring-view.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

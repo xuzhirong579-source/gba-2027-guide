@@ -1,15 +1,30 @@
 (function () {
   const routes = window.ROUTES_DATA || [];
   const maps = window.ROUTE_MAPS || {};
+  const hsData = window.HOTSPRING_DATA || { hotels: [], filters: [], picks: [], meta: {} };
+  const hsView = window.HotSpringView;
 
   const state = {
+    section: 'gba', // 'gba' | 'hotspring'
     routeId: 'r1',
     cardIdx: 0,
-    view: 'stack' // 'carousel' | 'stack'
+    cardCount: 7,
+    view: 'stack', // 'carousel' | 'stack'
+    hsStay: '2d1n', // '2d1n' | '3d2n'
+    hsFilter: 'all'
   };
 
   const els = {
+    mainHeading: document.getElementById('mainHeading'),
+    mainSub: document.getElementById('mainSub'),
+    sectionBtns: document.querySelectorAll('.sec-btn'),
     routeTabs: document.getElementById('routeTabs'),
+    hsControls: document.getElementById('hsControls'),
+    hsFilterBar: document.getElementById('hsFilterBar'),
+    hsMatrixSection: document.getElementById('hsMatrixSection'),
+    stayBtns: document.querySelectorAll('.stay-btn'),
+    footerNote: document.getElementById('footerNote'),
+    footerMeta: document.getElementById('footerMeta'),
     cardNavStrip: document.getElementById('cardNavStrip'),
     cardsTrack: document.getElementById('cardsTrack'),
     pagerDots: document.getElementById('pagerDots'),
@@ -215,18 +230,20 @@
       </button>`).join('');
   }
 
-  function renderNavAndDots() {
-    els.cardNavStrip.innerHTML = CARD_TITLES.map((t, i) => `
-      <button type="button" class="cnav-chip${i === state.cardIdx ? ' active' : ''}" data-goto="${i}">${t}</button>
+  function renderNavAndDots(titles) {
+    const list = titles || CARD_TITLES;
+    state.cardCount = list.length;
+    els.cardNavStrip.innerHTML = list.map((t, i) => `
+      <button type="button" class="cnav-chip${i === state.cardIdx ? ' active' : ''}" data-goto="${i}">${escapeHtml(t)}</button>
     `).join('');
 
-    els.pagerDots.innerHTML = CARD_TITLES.map((_, i) => `
+    els.pagerDots.innerHTML = list.map((_, i) => `
       <button type="button" class="pager-dot${i === state.cardIdx ? ' active' : ''}" data-goto="${i}" aria-label="第${i + 1}张"></button>
     `).join('');
   }
 
   function syncActiveCardUI(idx) {
-    state.cardIdx = Math.max(0, Math.min(6, idx));
+    state.cardIdx = Math.max(0, Math.min(Math.max(0, state.cardCount - 1), idx));
     els.cardNavStrip.querySelectorAll('.cnav-chip').forEach((el, i) => {
       el.classList.toggle('active', i === state.cardIdx);
       if (i === state.cardIdx) {
@@ -246,14 +263,61 @@
     }
   }
 
+  function updateSectionChrome() {
+    document.body.setAttribute('data-section', state.section);
+    els.sectionBtns.forEach(btn => {
+      btn.setAttribute('aria-selected', String(btn.dataset.sectionId === state.section));
+    });
+    const isGba = state.section === 'gba';
+    els.routeTabs.hidden = !isGba;
+    els.hsControls.hidden = isGba;
+    els.hsMatrixSection.hidden = isGba;
+
+    if (isGba) {
+      els.mainHeading.textContent = '2027冬季轻度假合集';
+      els.mainSub.textContent = '上海直飞 · 大湾区5天4晚双人 · 4条路线';
+      els.footerNote.innerHTML = '<strong>1月大湾区行前底账</strong>：日间 14–20℃ 晴朗舒适，海边早晚风大备防风外套或轻薄羽绒；涉及港澳路线务必提前办好有效港澳通行证与签注（珠澳线单次签注离澳作废，切勿中途折返）。';
+      els.footerMeta.textContent = '所有酒店门牌、交通耗时与双人非春节预算均按 2027年1月轻度假标准配平';
+    } else {
+      els.mainHeading.textContent = '2027冬季轻度假合集';
+      els.mainSub.textContent = '上海自驾5h内 · 江浙皖房间私汤 · 1月周中';
+      els.footerNote.innerHTML = '<strong>1月周中双人自驾预算口径</strong>：' + escapeHtml(hsData.meta.budgetRule || '');
+      els.footerMeta.textContent = '6家酒店均具备真实房间私汤，含4家宠物友好与2家静谧避世之选';
+    }
+  }
+
+  function renderHotSpring(updateHash, keepScroll) {
+    state.section = 'hotspring';
+    updateSectionChrome();
+    els.stayBtns.forEach(b => b.classList.toggle('active', b.dataset.stay === state.hsStay));
+    els.hsFilterBar.innerHTML = hsView.renderFilterBar(hsData.filters, state.hsFilter);
+
+    const list = hsView.filterHotels(hsData.hotels, state.hsFilter);
+    state.cardIdx = Math.min(state.cardIdx, Math.max(0, list.length - 1));
+    renderNavAndDots(list.map(h => h.shortName));
+
+    els.cardsTrack.innerHTML = list.map((h, i) => hsView.buildHotelCard(h, i, list.length, state.hsStay)).join('');
+    els.hsMatrixSection.innerHTML = hsView.buildMatrixHtml(hsData, state.hsStay);
+
+    if (!keepScroll) {
+      els.cardsTrack.scrollLeft = 0;
+      if (state.view === 'stack') window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (updateHash) {
+      try { history.replaceState(null, '', '#tab=hotspring'); } catch (_) {}
+    }
+  }
+
   function renderRoute(routeId, updateHash) {
+    state.section = 'gba';
+    updateSectionChrome();
     const route = routes.find(r => r.id === routeId) || routes[0];
     state.routeId = route.id;
     state.cardIdx = 0;
     document.body.setAttribute('data-route', route.id);
 
     renderTabs();
-    renderNavAndDots();
+    renderNavAndDots(CARD_TITLES);
 
     const html = [
       buildCoverCard(route),
@@ -287,7 +351,59 @@
       </div>`).join('');
   }
 
-  // 事件绑定
+  // 两大专题切换
+  els.sectionBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sec = btn.dataset.sectionId;
+      if (sec === state.section) return;
+      if (sec === 'hotspring') {
+        state.cardIdx = 0;
+        renderHotSpring(true, false);
+      } else {
+        renderRoute(state.routeId, true);
+      }
+    });
+  });
+
+  // 私汤行程天数开关（实时联动计算双人预算）
+  els.stayBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.hsStay === btn.dataset.stay) return;
+      state.hsStay = btn.dataset.stay;
+      renderHotSpring(false, true);
+      showToast('已切换为 ' + (state.hsStay === '3d2n' ? '3天2晚' : '2天1晚') + ' 双人预算');
+    });
+  });
+
+  // 私汤筛选胶囊
+  els.hsFilterBar.addEventListener('click', e => {
+    const btn = e.target.closest('[data-hs-filter]');
+    if (!btn) return;
+    state.hsFilter = btn.dataset.hsFilter;
+    state.cardIdx = 0;
+    renderHotSpring(false, false);
+  });
+
+  // 文末决策矩阵点击直达酒店卡片
+  els.hsMatrixSection.addEventListener('click', e => {
+    const jump = e.target.closest('[data-jump-hotel]');
+    if (!jump) return;
+    const targetId = jump.dataset.jumpHotel;
+    let card = els.cardsTrack.querySelector(`.hs-card[data-hotel-id="${targetId}"]`);
+    if (!card) {
+      state.hsFilter = 'all';
+      renderHotSpring(false, true);
+      card = els.cardsTrack.querySelector(`.hs-card[data-hotel-id="${targetId}"]`);
+    }
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      card.classList.add('flash-focus');
+      setTimeout(() => card.classList.remove('flash-focus'), 1500);
+      if (state.view === 'carousel') syncActiveCardUI(Number(card.dataset.cardIdx || 0));
+    }
+  });
+
+  // 大湾区路线切换
   els.routeTabs.addEventListener('click', e => {
     const btn = e.target.closest('.route-tab');
     if (!btn) return;
@@ -305,7 +421,7 @@
   });
 
   els.btnPrevCard.addEventListener('click', () => scrollToCard(Math.max(0, state.cardIdx - 1)));
-  els.btnNextCard.addEventListener('click', () => scrollToCard(Math.min(6, state.cardIdx + 1)));
+  els.btnNextCard.addEventListener('click', () => scrollToCard(Math.min(state.cardCount - 1, state.cardIdx + 1)));
 
   // 监听横向滚动，更新当前激活页码
   let scrollTimer = null;
@@ -355,8 +471,12 @@
     if (state.view === 'carousel') setTimeout(() => scrollToCard(state.cardIdx), 40);
   });
 
-  // 路线横向对比抽屉
+  // 路线横向对比抽屉 / 私汤滚动至决策矩阵
   els.btnCompare.addEventListener('click', () => {
+    if (state.section === 'hotspring') {
+      els.hsMatrixSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     renderCompare();
     els.compareModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -382,12 +502,17 @@
     if (!els.fsOverlay.hidden && e.key === 'Escape') { els.btnCloseFs.click(); return; }
     if (!els.compareModal.hidden && e.key === 'Escape') { closeCompare(); return; }
     if (state.view === 'carousel') {
-      if (e.key === 'ArrowRight') scrollToCard(Math.min(6, state.cardIdx + 1));
+      if (e.key === 'ArrowRight') scrollToCard(Math.min(state.cardCount - 1, state.cardIdx + 1));
       if (e.key === 'ArrowLeft') scrollToCard(Math.max(0, state.cardIdx - 1));
     }
   });
 
   // 初始化读取 hash
-  const m = (location.hash || '').match(/route=(r[1-4])/);
-  renderRoute(m ? m[1] : 'r1', false);
+  const hash = location.hash || '';
+  if (/tab=hotspring/.test(hash)) {
+    renderHotSpring(false, false);
+  } else {
+    const m = hash.match(/route=(r[1-4])/);
+    renderRoute(m ? m[1] : 'r1', false);
+  }
 })();
