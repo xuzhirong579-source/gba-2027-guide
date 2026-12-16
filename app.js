@@ -5,7 +5,7 @@
   const state = {
     routeId: 'r1',
     cardIdx: 0,
-    view: 'carousel' // 'carousel' | 'stack'
+    view: 'stack' // 'carousel' | 'stack'
   };
 
   const els = {
@@ -345,7 +345,6 @@
   els.btnViewToggle.addEventListener('click', () => {
     state.view = state.view === 'carousel' ? 'stack' : 'carousel';
     document.body.setAttribute('data-view', state.view);
-    els.btnViewToggle.classList.toggle('active', state.view === 'stack');
     els.viewToggleText.textContent = state.view === 'stack' ? '滑卡' : '长图';
     if (state.view === 'carousel') setTimeout(() => scrollToCard(state.cardIdx), 40);
   });
