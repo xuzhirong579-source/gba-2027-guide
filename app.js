@@ -154,7 +154,7 @@
       <article class="poster-card" data-card-idx="${idx}">
         ${expandBtnHtml(idx)}
         <div class="day-hero">
-          <img src="${day.img}" alt="${escapeHtml(day.title)}" loading="lazy" decoding="async" />
+          <img src="${day.img}" alt="${escapeHtml(day.title)}" loading="eager" decoding="async" />
           <div class="day-hero-scrim"></div>
           <div class="day-hero-caption">
             <span class="day-pill">${escapeHtml(day.dayLabel)}</span>
@@ -493,6 +493,24 @@
 
   bindGalleryContainer(els.cardsTrack);
   bindGalleryContainer(els.fsStage);
+
+  // 微信弱网图片加载容灾：若 github.io 偶发丢包超时，自动切换 jsDelivr 全球高速镜像重试
+  const CDN_MIRRORS = [
+    'https://fastly.jsdelivr.net/gh/xuzhirong579-source/gba-2027-guide@main/',
+    'https://gcore.jsdelivr.net/gh/xuzhirong579-source/gba-2027-guide@main/'
+  ];
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const rawAttr = img.dataset.origSrc || img.getAttribute('src') || '';
+    if (!rawAttr.startsWith('./images/')) return;
+    img.dataset.origSrc = rawAttr;
+    const step = Number(img.dataset.retry || 0);
+    if (step < CDN_MIRRORS.length) {
+      img.dataset.retry = String(step + 1);
+      img.src = CDN_MIRRORS[step] + rawAttr.replace(/^\.\//, '');
+    }
+  }, true);
 
   // 点击复制门牌/店名 & 全屏纯享视图
   els.cardsTrack.addEventListener('click', e => {

@@ -31,7 +31,7 @@ window.HotSpringView = (function () {
     const gallery = h.gallery && h.gallery.length ? h.gallery : [{ tag: '环境', label: h.name, src: h.img }];
     const slidesHtml = gallery.map((g, gi) => `
       <div class="hs-slide" data-slide-idx="${gi}">
-        <img src="${g.src}" alt="${esc(h.name + ' - ' + g.label)}" loading="${idx < 2 && gi === 0 ? 'eager' : 'lazy'}" decoding="async" />
+        <img src="${g.src}" alt="${esc(h.name + ' - ' + g.label)}" loading="eager" decoding="async" />
       </div>`).join('');
 
     const pillsHtml = gallery.map((g, gi) => `

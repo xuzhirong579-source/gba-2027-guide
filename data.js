@@ -8,7 +8,7 @@ window.ROUTES_DATA = [
     title: '一线海景4晚零换房\n澳门错峰吃喝看夜景',
     desc: '住进情侣南路帆船地标仁恒洲际，白天看海日落、次日轻装逛吃澳门半岛与氹仔，21点从24小时横琴口岸丝滑返珠。',
     locCapsule: '📍 珠海仁恒洲际酒店 · 情侣南路1号',
-    coverImg: './images/r1-cover.webp',
+    coverImg: './images/r1-cover.jpg',
     tags: [
       { text: '4晚连住零换房', accent: false },
       { text: '澳门当日往返', accent: false },
@@ -41,7 +41,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 01',
         title: '抵珠入住帆船地标 · 海滨步道与首顿生蚝',
-        img: './images/r1-d1.webp',
+        img: './images/r1-d1.jpg',
         blocks: [
           {
             loc: '📍 上海直飞珠海金湾机场 → 仁恒洲际',
@@ -69,7 +69,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 02',
         title: '情侣路最美海岸线 · 灯塔日落与日月贝夜影',
-        img: './images/r1-d2.webp',
+        img: './images/r1-d2.jpg',
         blocks: [
           {
             loc: '📍 爱情邮局 & 珠海渔女',
@@ -97,7 +97,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 03',
         title: '澳门错峰当日往返 · 半岛老味到氹仔夜景',
-        img: './images/r1-d3.webp',
+        img: './images/r1-d3.jpg',
         blocks: [
           {
             loc: '📍 拱北/青茂口岸 → 半岛老城 & 本地烟火线',
@@ -124,7 +124,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 04',
         title: '横琴葡式拱廊出片 · 生蚝火锅与高空泡澡',
-        img: './images/r1-d4.webp',
+        img: './images/r1-d4.jpg',
         blocks: [
           {
             loc: '📍 横琴 · 励骏庞都广场',
@@ -201,7 +201,7 @@ window.ROUTES_DATA = [
     title: '玻璃海白沙滩放空2晚\n深圳湾都市海景躺平2晚',
     desc: '免办签注、不用过关！先在大鹏桔钓沙独享1公里“玻璃海”白沙滩，再切换南山安达仕/木棉花看春笋日落吃早茶。',
     locCapsule: '📍 桔钓沙莱华 + 深圳湾安达仕/木棉花',
-    coverImg: './images/r2-cover.webp',
+    coverImg: './images/r2-cover.jpg',
     tags: [
       { text: '2+2 山海+都市双体验', accent: false },
       { text: '免签注零过关', accent: false },
@@ -234,7 +234,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 01',
         title: '直奔大鹏玻璃海 · 踩1公里细腻白沙滩',
-        img: './images/r2-d1.webp',
+        img: './images/r2-d1.jpg',
         blocks: [
           {
             loc: '📍 上海飞深圳宝安机场 → 桔钓沙莱华度假酒店',
@@ -262,7 +262,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 02',
         title: '鹿嘴山庄悬崖海景 · 沿海栈道追海上日落',
-        img: './images/r2-d2.webp',
+        img: './images/r2-d2.jpg',
         blocks: [
           {
             loc: '📍 桔钓沙莱华海景早餐',
@@ -290,7 +290,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 03',
         title: '切换深圳湾都市轻奢 · 万象城下午茶与春笋夜景',
-        img: './images/r2-d3.webp',
+        img: './images/r2-d3.jpg',
         blocks: [
           {
             loc: '📍 深圳湾安达仕 / 木棉花酒店',
@@ -318,7 +318,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 04',
         title: '地道广式早茶 · 蛇口海景美术馆与酒店SPA',
-        img: './images/r2-d4.webp',
+        img: './images/r2-d4.jpg',
         blocks: [
           {
             loc: '📍 蘩楼（南山南油店）喝早茶',
@@ -378,7 +378,7 @@ window.ROUTES_DATA = [
     title: '百层云端看小蛮腰2晚\n世界美食之都躺平寻味2晚',
     desc: '免签注老饕首选！前2晚住广州瑰丽/柏悦高空赏珠江夜景，后2晚转场顺德美的万豪，从百年茶楼吃到顺德私房菜与双皮奶。',
     locCapsule: '📍 广州瑰丽/柏悦 + 顺德美的万豪',
-    coverImg: './images/r3-cover.webp',
+    coverImg: './images/r3-cover.jpg',
     tags: [
       { text: '2+2 云端江景+顺德寻味', accent: false },
       { text: '世界美食之都', accent: false },
@@ -411,7 +411,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 01',
         title: '登顶珠江新城百层云端 · 花城广场赏广州塔亮灯',
-        img: './images/r3-d1.webp',
+        img: './images/r3-d1.jpg',
         blocks: [
           {
             loc: '📍 上海飞白云机场 → 广州瑰丽 / 柏悦酒店',
@@ -438,7 +438,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 02',
         title: '西关复古洋房慢逛 · 百年陶陶居与东山口咖啡',
-        img: './images/r3-d2.webp',
+        img: './images/r3-d2.jpg',
         blocks: [
           {
             loc: '📍 沙面岛 & 永庆坊西关骑楼',
@@ -466,7 +466,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 03',
         title: '丝滑转场顺德大良 · 岭南名园清晖园与双皮奶',
-        img: './images/r3-d3.webp',
+        img: './images/r3-d3.jpg',
         blocks: [
           {
             loc: '📍 赴顺德入住 · 顺德美的万豪酒店',
@@ -495,7 +495,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 04',
         title: '容桂老饕重头戏 · 猪肉婆/煲仔饭与灯塔日落',
-        img: './images/r3-d4.webp',
+        img: './images/r3-d4.jpg',
         blocks: [
           {
             loc: '📍 美的万豪自然醒',
@@ -564,7 +564,7 @@ window.ROUTES_DATA = [
     title: '14分钟高铁丝滑跨境\n尖沙咀维港一线夜景2晚',
     desc: '深港顶配双城微度假！前2晚住福田CBD/南山舒缓过渡，第3天14分钟一地两检直入香港，住瑰丽/丽晶躺看维港霓虹。',
     locCapsule: '📍 福田香格里拉/四季 + 香港瑰丽/丽晶',
-    coverImg: './images/r4-cover.webp',
+    coverImg: './images/r4-cover.jpg',
     tags: [
       { text: '2+2 首选 / 福田连住备选', accent: false },
       { text: '14分钟高铁一地两检', accent: false },
@@ -597,7 +597,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 01',
         title: '飞抵深圳舒缓入住 · 潮流商圈与暖心首餐',
-        img: './images/r4-d1.webp',
+        img: './images/r4-d1.jpg',
         blocks: [
           {
             loc: '📍 上海飞宝安机场 → 福田香格里拉 / 四季酒店',
@@ -624,7 +624,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 02',
         title: '福田老字号早茶 · 深圳湾吹海风与酒店SPA',
-        img: './images/r4-d2.webp',
+        img: './images/r4-d2.jpg',
         blocks: [
           {
             loc: '📍 福田振华路 · 蘩楼喝早茶',
@@ -651,7 +651,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 03',
         title: '14分钟高铁抵港 · 西九龙海滨日落与维港夜色',
-        img: './images/r4-d3.webp',
+        img: './images/r4-d3.jpg',
         blocks: [
           {
             loc: '📍 福田站 → 香港西九龙站 → 香港瑰丽 / 丽晶',
@@ -679,7 +679,7 @@ window.ROUTES_DATA = [
       {
         dayLabel: 'DAY 04',
         title: '天星小轮渡维港 · 中环港味老字号与米其林夜宵',
-        img: './images/r4-d4.webp',
+        img: './images/r4-d4.jpg',
         blocks: [
           {
             loc: '📍 佐敦白加士街 · 澳牛 & 麦文记面家',
