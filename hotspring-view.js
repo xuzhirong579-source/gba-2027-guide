@@ -28,6 +28,16 @@ window.HotSpringView = (function () {
       <div class="hs-b-cell"><span>${esc(it.label)}</span><b>${esc(it.val)}</b></div>
     `).join('');
 
+    const gallery = h.gallery && h.gallery.length ? h.gallery : [{ tag: '环境', label: h.name, src: h.img }];
+    const slidesHtml = gallery.map((g, gi) => `
+      <div class="hs-slide" data-slide-idx="${gi}">
+        <img src="${g.src}" alt="${esc(h.name + ' - ' + g.label)}" loading="${idx < 2 && gi === 0 ? 'eager' : 'lazy'}" decoding="async" />
+      </div>`).join('');
+
+    const pillsHtml = gallery.map((g, gi) => `
+      <button type="button" class="hs-gal-pill${gi === 0 ? ' active' : ''}" data-gal-goto="${gi}">${esc(g.tag)}</button>
+    `).join('');
+
     return `
       <article class="poster-card hs-card" data-card-idx="${idx}" data-hotel-id="${esc(h.id)}">
         <div class="card-chrome" style="top:10px;right:10px">
@@ -37,22 +47,29 @@ window.HotSpringView = (function () {
           </button>
         </div>
 
-        <div class="hs-hero">
-          <img src="${h.img}" alt="${esc(h.name)}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
-          <div class="hs-hero-scrim"></div>
+        <div class="hs-hero" data-gal-count="${gallery.length}" data-gal-idx="0">
+          <div class="hs-gal-track" role="region" aria-label="${esc(h.name)}实景轮播">${slidesHtml}</div>
+          <div class="hs-hero-scrim-lite"></div>
           <div class="hs-hero-top">
             <span class="hs-prov-pill">📍 ${esc(h.province)}</span>
             <span class="hs-pet-pill ${esc(h.petType)}">${esc(h.petBadge)}</span>
           </div>
-          <div class="hs-hero-bottom">
-            <div class="hs-title-col">
-              <h2 class="hs-hotel-name">${esc(h.name)}</h2>
-              <p class="hs-highlight">${esc(h.highlight)}</p>
-            </div>
-            <div class="hs-price-badge">
-              <strong>${esc(h.priceNight)}</strong>
-              <span>1月周中/晚</span>
-            </div>
+          <button type="button" class="hs-gal-arrow prev" data-gal-step="-1" aria-label="上一张图">‹</button>
+          <button type="button" class="hs-gal-arrow next" data-gal-step="1" aria-label="下一张图">›</button>
+          <div class="hs-gal-bar">
+            <div class="hs-gal-pills">${pillsHtml}</div>
+            <span class="hs-gal-counter">1/${gallery.length}</span>
+          </div>
+        </div>
+
+        <div class="hs-title-band">
+          <div class="hs-title-col">
+            <h2 class="hs-hotel-name-dark">${esc(h.name)}</h2>
+            <p class="hs-highlight-dark">${esc(h.highlight)}</p>
+          </div>
+          <div class="hs-price-badge">
+            <strong>${esc(h.priceNight)}</strong>
+            <span>1月周中/晚</span>
           </div>
         </div>
 

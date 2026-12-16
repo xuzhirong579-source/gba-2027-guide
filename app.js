@@ -440,16 +440,78 @@
     }, 60);
   }, { passive: true });
 
+  // 酒店4图实景轮播控制器（支持点分类胶囊、点箭头、手指横滑同步）
+  function syncGalleryUI(hero, idx) {
+    const count = Number(hero.dataset.galCount || 4);
+    const safeIdx = ((idx % count) + count) % count;
+    hero.dataset.galIdx = String(safeIdx);
+    hero.querySelectorAll('.hs-gal-pill').forEach((p, i) => p.classList.toggle('active', i === safeIdx));
+    const counter = hero.querySelector('.hs-gal-counter');
+    if (counter) counter.textContent = `${safeIdx + 1}/${count}`;
+  }
+
+  function gotoGallerySlide(hero, idx) {
+    const track = hero.querySelector('.hs-gal-track');
+    if (!track) return;
+    const count = Number(hero.dataset.galCount || 4);
+    const safeIdx = ((idx % count) + count) % count;
+    track.scrollTo({ left: safeIdx * track.clientWidth, behavior: 'smooth' });
+    syncGalleryUI(hero, safeIdx);
+  }
+
+  function bindGalleryContainer(container) {
+    container.addEventListener('click', e => {
+      const pill = e.target.closest('[data-gal-goto]');
+      if (pill) {
+        const hero = pill.closest('.hs-hero');
+        if (hero) gotoGallerySlide(hero, Number(pill.dataset.galGoto));
+        return;
+      }
+      const stepBtn = e.target.closest('[data-gal-step]');
+      if (stepBtn) {
+        const hero = stepBtn.closest('.hs-hero');
+        if (hero) {
+          const cur = Number(hero.dataset.galIdx || 0);
+          gotoGallerySlide(hero, cur + Number(stepBtn.dataset.galStep));
+        }
+      }
+    });
+
+    // 捕获每个轮播条的横向滑动结束并更新胶囊与计数器
+    container.addEventListener('scroll', e => {
+      const track = e.target;
+      if (!track || !track.classList || !track.classList.contains('hs-gal-track')) return;
+      clearTimeout(track._galTimer);
+      track._galTimer = setTimeout(() => {
+        const hero = track.closest('.hs-hero');
+        if (!hero || !track.clientWidth) return;
+        const idx = Math.round(track.scrollLeft / track.clientWidth);
+        syncGalleryUI(hero, idx);
+      }, 65);
+    }, true);
+  }
+
+  bindGalleryContainer(els.cardsTrack);
+  bindGalleryContainer(els.fsStage);
+
   // 点击复制门牌/店名 & 全屏纯享视图
   els.cardsTrack.addEventListener('click', e => {
+    if (e.target.closest('[data-gal-goto]') || e.target.closest('[data-gal-step]')) return;
     const expandBtn = e.target.closest('[data-expand]');
     if (expandBtn) {
       const card = expandBtn.closest('.poster-card');
       if (card) {
+        const cloned = card.cloneNode(true);
+        const origHero = card.querySelector('.hs-hero');
         els.fsStage.innerHTML = '';
-        els.fsStage.appendChild(card.cloneNode(true));
+        els.fsStage.appendChild(cloned);
         els.fsOverlay.hidden = false;
         document.body.style.overflow = 'hidden';
+        if (origHero) {
+          const curIdx = Number(origHero.dataset.galIdx || 0);
+          const clonedHero = cloned.querySelector('.hs-hero');
+          if (clonedHero) setTimeout(() => gotoGallerySlide(clonedHero, curIdx), 30);
+        }
       }
       return;
     }

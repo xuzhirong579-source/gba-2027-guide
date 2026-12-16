@@ -1508,3 +1508,142 @@ body[data-section="hotspring"] {
   color: var(--ink-muted);
   text-align: right;
 }
+
+
+/* === 酒店4图实景轮播（环境/酒店/房间/餐厅） === */
+.hs-gal-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.hs-gal-track::-webkit-scrollbar { display: none; }
+
+.hs-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.hs-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hs-hero-scrim-lite {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 18, 16, 0.34) 0%,
+    rgba(12, 18, 16, 0) 28%,
+    rgba(12, 18, 16, 0) 68%,
+    rgba(12, 18, 16, 0.62) 100%
+  );
+}
+
+.hs-gal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 18, 24, 0.44);
+  color: #FFFFFF;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding-bottom: 2px;
+}
+.hs-gal-arrow.prev { left: 8px; }
+.hs-gal-arrow.next { right: 8px; }
+.hs-gal-arrow:active { transform: translateY(-50%) scale(0.92); background: rgba(15, 18, 24, 0.72); }
+
+.hs-gal-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hs-gal-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 18, 24, 0.52);
+  backdrop-filter: blur(8px);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hs-gal-pill {
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  transition: all 0.18s;
+}
+
+.hs-gal-pill.active {
+  background: #FFFFFF;
+  color: #1F4A3D;
+}
+
+.hs-gal-counter {
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFF;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  background: rgba(15, 18, 24, 0.52);
+  backdrop-filter: blur(8px);
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-title-band {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px 2px;
+  background: #FFFFFF;
+}
+
+.hs-hotel-name-dark {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.hs-highlight-dark {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}

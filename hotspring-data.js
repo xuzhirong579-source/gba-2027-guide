@@ -17,7 +17,13 @@ window.HOTSPRING_DATA = {
       name: '天目湖御水温泉·竹溪谷酒店',
       shortName: '天目湖御水·竹溪谷',
       province: '江苏 · 溧阳',
-      img: './images/hs-1.webp',
+      img: './images/hs_gallery/hs1-env.webp',
+      gallery: [
+        { tag: '环境', label: '万亩竹海溪谷环境', src: './images/hs_gallery/hs1-env.webp' },
+        { tag: '酒店', label: '竹溪谷建筑与公区', src: './images/hs_gallery/hs1-hotel.webp' },
+        { tag: '房间', label: '私汤套房与泡池', src: './images/hs_gallery/hs1-room.webp' },
+        { tag: '餐厅', label: '餐厅与天目湖美食', src: './images/hs_gallery/hs1-food.webp' }
+      ],
       highlight: '万亩竹海溪谷秘境，专设 153㎡「伴宠山居」私汤套房',
       priceNight: '¥2,400–¥3,600',
       priceNote: '周中主力约 ¥2,600/晚',
@@ -61,7 +67,13 @@ window.HOTSPRING_DATA = {
       name: '南京园博园悦榕庄',
       shortName: '南京园博园悦榕庄',
       province: '江苏 · 南京汤山',
-      img: './images/hs-2.webp',
+      img: './images/hs_gallery/hs2-env.webp',
+      gallery: [
+        { tag: '环境', label: '矿坑崖壁与园博园', src: './images/hs_gallery/hs2-env.webp' },
+        { tag: '酒店', label: '悦榕庄建筑与大堂', src: './images/hs_gallery/hs2-hotel.webp' },
+        { tag: '房间', label: '崖景阳台真温泉私汤', src: './images/hs_gallery/hs2-room.webp' },
+        { tag: '餐厅', label: '特色餐厅与金陵风味', src: './images/hs_gallery/hs2-food.webp' }
+      ],
       highlight: '建于石灰岩矿坑崖壁之上，全房型标配汤山真温泉阳台私汤',
       priceNight: '¥2,100–¥2,800',
       priceNote: '周中云池/梦谷崖景房主力约 ¥2,250/晚',
@@ -105,7 +117,13 @@ window.HOTSPRING_DATA = {
       name: '溧阳美岕山野温泉度假村',
       shortName: '溧阳美岕山野树屋',
       province: '江苏 · 溧阳',
-      img: './images/hs-3.webp',
+      img: './images/hs_gallery/hs3-env.webp',
+      gallery: [
+        { tag: '环境', label: '山野茶园与竹林', src: './images/hs_gallery/hs3-env.webp' },
+        { tag: '酒店', label: '独栋树屋群与公区', src: './images/hs_gallery/hs3-hotel.webp' },
+        { tag: '房间', label: '270°观景树屋私汤', src: './images/hs_gallery/hs3-room.webp' },
+        { tag: '餐厅', label: '云顶餐厅与溧阳土菜', src: './images/hs_gallery/hs3-food.webp' }
+      ],
       highlight: '隐于山林茶园的 270° 独栋树屋，阳台观景私汤 + 明确宠物政策',
       priceNight: '¥1,700–¥2,600',
       priceNote: '周中一居室私汤树屋主力约 ¥1,850/晚',
@@ -149,7 +167,13 @@ window.HOTSPRING_DATA = {
       name: '宁海安岚 The Chedi Ninghai',
       shortName: '宁海安岚',
       province: '浙江 · 宁波宁海',
-      img: './images/hs-4.webp',
+      img: './images/hs_gallery/hs4-env.webp',
+      gallery: [
+        { tag: '环境', label: '茶山竹海山野秘境', src: './images/hs_gallery/hs4-env.webp' },
+        { tag: '酒店', label: '安岚建筑与极乐汤', src: './images/hs_gallery/hs4-hotel.webp' },
+        { tag: '房间', label: '独栋别墅南溪私汤', src: './images/hs_gallery/hs4-room.webp' },
+        { tag: '餐厅', label: '南溪阁餐厅与宁海风味', src: './images/hs_gallery/hs4-food.webp' }
+      ],
       highlight: '全独栋茶山竹海别墅，南溪真温泉直接入户的顶奢避世之选',
       priceNight: '¥2,000–¥2,900',
       priceNote: '1月周中低至 ¥2,000–¥2,200/晚，远低于周末',
@@ -193,7 +217,13 @@ window.HOTSPRING_DATA = {
       name: '临安温泉物语宠上天民宿',
       shortName: '临安温泉物语宠上天',
       province: '浙江 · 杭州临安湍口',
-      img: './images/hs-5.webp',
+      img: './images/hs_gallery/hs5-env.webp',
+      gallery: [
+        { tag: '环境', label: '湍口山野温泉环境', src: './images/hs_gallery/hs5-env.webp' },
+        { tag: '酒店', label: '民宿外观与休闲庭院', src: './images/hs_gallery/hs5-hotel.webp' },
+        { tag: '房间', label: '一房一池独立私汤', src: './images/hs_gallery/hs5-room.webp' },
+        { tag: '餐厅', label: '湍口昌化农家土菜', src: './images/hs_gallery/hs5-food.webp' }
+      ],
       highlight: '紧邻湍口温泉源头，周中 ¥400+ 即可实现「带宠 + 一房一私汤」',
       priceNight: '¥350–¥750',
       priceNote: '周中私汤大床房主力约 ¥450/晚',
@@ -237,7 +267,13 @@ window.HOTSPRING_DATA = {
       name: '巢湖御泉庄温泉度假酒店 · 深业半汤',
       shortName: '巢湖御泉庄（半汤）',
       province: '安徽 · 合肥巢湖',
-      img: './images/hs-6.webp',
+      img: './images/hs_gallery/hs6-env.webp',
+      gallery: [
+        { tag: '环境', label: '半汤湖与度假区风光', src: './images/hs_gallery/hs6-env.webp' },
+        { tag: '酒店', label: '御泉庄建筑与露天汤池', src: './images/hs_gallery/hs6-hotel.webp' },
+        { tag: '房间', label: '临湖枕水私汤汤屋', src: './images/hs_gallery/hs6-room.webp' },
+        { tag: '餐厅', label: '餐厅与巢湖湖鲜美食', src: './images/hs_gallery/hs6-food.webp' }
+      ],
       highlight: '安徽半汤千年冷热双泉，湖畔私汤汤屋 + 宠物友好高性价比',
       priceNight: '¥550–¥1,100',
       priceNote: '周中私汤汤屋含双早+公汤主力约 ¥750/晚',
