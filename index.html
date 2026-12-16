@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>2027年1月 · 大湾区4条双人轻度假攻略</title>
+  <meta name="description" content="上海出发5天4晚夫妻轻度假｜珠澳海景、深圳山海、广顺寻味、深港维港4条路线，含手绘动线图、逐日轻松行程、老字号必吃榜与双人预算明细。" />
+  <meta property="og:title" content="2027年1月 · 大湾区4条双人轻度假图文攻略" />
+  <meta property="og:description" content="珠澳 / 深圳山海 / 广顺寻味 / 深港维港｜住宿品质优先、拒绝特种兵，一链接看全4套3:4竖版图文卡片。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xuzhirong579-source.github.io/gba-2027-guide/" />
+  <meta property="og:image" content="https://xuzhirong579-source.github.io/gba-2027-guide/images/r1-cover.webp" />
+  <meta name="theme-color" content="#F6F5F2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E6BA8'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='white'%3E%E6%B9%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-route="r1" data-view="carousel">
+  <!-- 顶部精简导航壳层 -->
+  <header class="top-shell">
+    <div class="top-bar">
+      <div class="brand-title">
+        <h1>大湾区冬季轻度假</h1>
+        <span class="brand-sub">2027.01 · 上海出发 · 5天4晚双人</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn" id="btnCompare" aria-label="横向对比4条路线">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span>对比</span>
+        </button>
+        <button type="button" class="pill-btn" id="btnViewToggle" aria-label="切换浏览模式">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span id="viewToggleText">长图</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4条路线切换胶囊栏 -->
+    <nav class="route-tabs" id="routeTabs" role="tablist" aria-label="选择度假路线"></nav>
+  </header>
+
+  <!-- 主展示舞台 -->
+  <main class="stage-main">
+    <!-- 卡片页码速跳条（滑卡模式下显示） -->
+    <div class="card-nav-strip" id="cardNavStrip" aria-label="当前路线卡片目录"></div>
+
+    <!-- 桌面端左右翻页箭头 -->
+    <div class="carousel-wrapper">
+      <button type="button" class="desk-arrow prev" id="btnPrevCard" aria-label="上一张卡片">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <section class="cards-track" id="cardsTrack" aria-live="polite"></section>
+
+      <button type="button" class="desk-arrow next" id="btnNextCard" aria-label="下一张卡片">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- 进度指示器与操作提示 -->
+    <div class="pager-bar" id="pagerBar">
+      <div class="pager-dots" id="pagerDots"></div>
+      <div class="pager-hint" id="pagerHint">左右滑动翻卡 · 点击门牌可复制地址</div>
+    </div>
+
+    <!-- 底部全局出行贴士条 -->
+    <footer class="global-footer">
+      <div class="footer-note">
+        <strong>1月大湾区行前底账</strong>：日间 14–20℃ 晴朗舒适，海边早晚风大备防风外套或轻薄羽绒；涉及港澳路线务必提前办好有效港澳通行证与签注（珠澳线单次签注离澳作废，切勿中途折返）。
+      </div>
+      <div class="footer-meta">所有酒店门牌、交通耗时与双人非春节预算均按 2027年1月轻度假标准配平</div>
+    </footer>
+  </main>
+
+  <!-- 4条路线横向对比抽屉 -->
+  <div class="modal-backdrop" id="compareModal" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="compareTitle">4条路线怎么选？一屏横向对比</h2>
+          <p class="sheet-sub">按「住宿品质 &gt; 美食 &gt; 海边慢生活 &gt; 景点」排序</p>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseCompare" aria-label="关闭对比">✕</button>
+      </div>
+      <div class="sheet-body" id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- 全屏纯享截图视图 -->
+  <div class="fullscreen-overlay" id="fullscreenOverlay" hidden>
+    <div class="fs-toolbar">
+      <span class="fs-tip">纯享视图 · 直接手机截屏即可分享</span>
+      <button type="button" class="fs-close" id="btnCloseFs">退出全屏</button>
+    </div>
+    <div class="fs-stage" id="fsStage"></div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./maps.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
