@@ -154,9 +154,14 @@
     const groupsHtml = route.foodGroups.map(g => {
       const itemsHtml = g.items.map(it => {
         const copyVal = `${it.name} ${it.addr}`;
+        const isLocal = it.tier === 'local';
+        const badgeText = it.badge || (isLocal ? '本地私藏' : '经典必吃');
         return `
-          <div class="food-item" data-copy="${escapeHtml(copyVal)}">
-            <div class="food-name">${escapeHtml(it.name)}</div>
+          <div class="food-item${isLocal ? ' is-local' : ''}" data-copy="${escapeHtml(copyVal)}">
+            <div class="food-top-row">
+              <span class="food-badge ${isLocal ? 'local' : 'classic'}">${escapeHtml(badgeText)}</span>
+              <div class="food-name">${escapeHtml(it.name)}</div>
+            </div>
             <div class="food-addr">📍 ${escapeHtml(it.addr)}</div>
             <div class="food-dish">✨ ${escapeHtml(it.dish)}</div>
           </div>`;
@@ -183,9 +188,10 @@
           <div class="d5-strip"><strong>Day 5 返程：</strong>${escapeHtml(route.day5)}</div>
           <div>
             <div class="sec-mini-title">
-              <span>🍽️ 真实老字号必吃速查</span>
+              <span>🍽️ 必吃速查（经典 + 本地烟火）</span>
               <span>点店名复制门牌</span>
             </div>
+            <div class="food-strategy-banner"><strong>美食策略：</strong>避开纯网红排队店，优先本地街坊烟火气；按「经典必吃」与「本地私藏/烟火老街」分层选吃。</div>
             ${groupsHtml}
           </div>
           <div class="budget-box">
